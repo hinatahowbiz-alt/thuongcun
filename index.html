@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thuongcun</title>
+    <style>
+        body {
+            background-color: #ffe4e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        .card {
+            background: white;
+            border-radius: 30px;
+            /* Chỉnh lề trên/dưới 30px, lề trái/phải gọn lại còn 10px theo ý bạn */
+            padding: 30px 10px; 
+            width: 88%;
+            max-width: 340px;
+            box-shadow: 0 10px 20px rgba(255,182,193,0.5);
+            text-align: center;
+        }
+        h2 { color: #d63384; font-size: 1.1rem; margin-bottom: 20px; }
+        input {
+            width: 85%; padding: 12px; border: 2px solid #ffb6c1;
+            border-radius: 20px; text-align: center; font-size: 16px; outline: none;
+            background-color: #fff5f7;
+        }
+        button {
+            margin-top: 15px; background: #ff69b4; color: white; border: none;
+            padding: 10px 25px; border-radius: 20px; font-weight: bold; cursor: pointer;
+        }
+        .main-text { font-size: 2.2rem; color: #c71585; font-weight: bold; font-style: italic; margin: 15px 0; }
+        .sub-text { color: #db7093; font-size: 1.2rem; margin-top: 10px; font-weight: bold; }
+        .decor { font-size: 1.5rem; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div id="login">
+            <h2>✨ NHẬP MẬT KHẨU ✨</h2>
+            <input type="password" id="pass" placeholder="Mật khẩu...">
+            <br>
+            <button onclick="check()">Mở Quà</button>
+        </div>
+        
+        <div id="gift" style="display:none;">
+            <div class="decor">✨ 💞 ✨</div>
+            <div class="main-text" id="typing"></div>
+            <div class="decor">💞 ✨ 💞</div>
+            <div class="sub-text">tuii thưnn cúnn 🌸</div>
+            <div class="decor">💕 🌷 💕</div>
+        </div>
+    </div>
+    <script>
+        function check() {
+            if(document.getElementById("pass").value === "0312") {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("gift").style.display = "block";
+                type();
+            } else { 
+                alert("sai ròiiii yeuuuu ơiiii"); 
+            }
+        }
+        var i = 0, txt = 'yeuuu cunnn';
+        function type() {
+            if (i < txt.length) {
+                document.getElementById("typing").innerHTML += txt.charAt(i);
+                i++; setTimeout(type, 150);
+            }
+        }
+    </script>
+</body>
+</html>
